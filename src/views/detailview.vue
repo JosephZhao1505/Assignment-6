@@ -26,7 +26,9 @@ console.log(response.data);
           <p class="movie-runtime">Runtime: {{ response.data.runtime }} minutes</p>
           <p class="movie-vote-average">{{ response.data.vote_average }}/10 from {{ response.data.vote_count }} reviews</p>
           <p class="movie-original-language">Original Language: {{ response.data.original_language }}</p>
-          <button class="movie-site" @click="openMovieSite">Official Movie Site</button>
+          <a href="response.data.homepage" type="blank">
+            <button class="movie-site" >Official Movie Site</button>
+          </a>
         </div>
       </div>
     </div>
