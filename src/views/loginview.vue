@@ -17,7 +17,9 @@ const handleLogin = () => {
 <template>
   <div class="navbar">
     <h1>BrokeFlix</h1>
-    <RouterLink to="/register" class="button register">Register</RouterLink>
+    <div class="login-link-container">
+      <p>Don't have an account? <RouterLink to="/register" class="button register">Sign Up</RouterLink></p>
+    </div>
   </div>
   <div class="form-container">
     <h2>Login to Your Account</h2>
@@ -27,6 +29,7 @@ const handleLogin = () => {
       <button type="submit" class="button login">Login</button>
     </form>
   </div>
+  <RouterLink to="/" class="cancelbutton">Cancel</RouterLink>
 </template>
 
 <style scoped>
@@ -36,6 +39,7 @@ body {
   color: #e0e0e0;
   margin: 0;
   padding: 0;
+  position: relative;
 }
 
 .navbar {
@@ -51,7 +55,7 @@ body {
   font-size: 24px;
 }
 
-.button {
+.button, .cancelbutton {
   background-color: #333;
   color: #e0e0e0;
   border: none;
@@ -62,7 +66,7 @@ body {
   transition: background-color 0.3s;
 }
 
-.button:hover {
+.button:hover, .cancelbutton:hover {
   background-color: #cc5140;
 }
 
@@ -111,9 +115,29 @@ input::placeholder {
 .login {
   width: 100%;
   background-color: #444;
+  margin: 10px 0;
 }
 
 .login:hover {
   background-color: #cc5140;
+}
+
+.login-link-container {
+  display: flex;
+  align-items: center;
+  color: #e0e0e0;
+}
+
+.login-link-container p , .cancelbutton {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.cancelbutton {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
 }
 </style>

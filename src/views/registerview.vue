@@ -4,19 +4,22 @@
 <template>
   <div class="navbar">
     <h1>BrokeFlix</h1>
-    <RouterLink to="/login" class="button register">Login</RouterLink>
+    <div class="login-link-container">
+      <p>Already have an account? <RouterLink to="/login" class="button register">Login</RouterLink></p>
+    </div>
   </div>
   <div class="form-container">
     <h2>Make An Account</h2>
     <form @submit.prevent="handleLogin">
-      <input type="firstname" placeholder="First Name" class="input-field" required />
-      <input type="lastname" placeholder="Last Name" class="input-field" required />
+      <input type="text" placeholder="First Name" class="input-field" required />
+      <input type="text" placeholder="Last Name" class="input-field" required />
       <input type="email" placeholder="Email" class="input-field" required />
-      <input v-model:="password" type="password" placeholder="Password" class="input-field" required />
-      <input v-model:="password" type="password-re-enter" placeholder="Retype Password" class="input-field" required />
+      <input v-model="password" type="password" placeholder="Password" class="input-field" required />
+      <input v-model="password" type="password" placeholder="Retype Password" class="input-field" required />
       <button type="submit" class="button signin">Sign Up</button>
     </form>
   </div>
+  <RouterLink to="/" class="cancelbutton">Cancel</RouterLink>
 </template>
 
 <style scoped>
@@ -26,6 +29,7 @@ body {
   color: #e0e0e0;
   margin: 0;
   padding: 0;
+  position: relative;
 }
 
 .navbar {
@@ -41,7 +45,7 @@ body {
   font-size: 24px;
 }
 
-.button {
+.button , .cancelbutton {
   background-color: #333;
   color: #e0e0e0;
   border: none;
@@ -52,7 +56,7 @@ body {
   transition: background-color 0.3s;
 }
 
-.button:hover {
+.button:hover, .cancelbutton:hover {
   background-color: #cc5140;
 }
 
@@ -101,9 +105,29 @@ input::placeholder {
 .signin {
   width: 100%;
   background-color: #444;
+  margin: 10px 0;
 }
 
 .signin:hover {
   background-color: #cc5140;
+}
+
+.login-link-container {
+  display: flex;
+  align-items: center;
+  color: #e0e0e0;
+}
+
+.login-link-container p , .cancelbutton {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.cancelbutton {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
 }
 </style>

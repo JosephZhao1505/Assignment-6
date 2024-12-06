@@ -1,6 +1,7 @@
 <script setup>
 import axios from "axios";
 import { useRoute } from "vue-router";
+import { useStore } from "../store";
 import Header from "../../components/Header.vue";
 
 const route = useRoute();
@@ -15,7 +16,8 @@ console.log(response.data);
     <div class="movie-content">
       <div class="movie-info">
         <div class="movie-poster-container">
-          <img :src="`https://image.tmdb.org/t/p/w500${response.data.poster_path}`" alt="Movie Poster" class="movie-poster" />
+          <img :src="`https://image.tmdb.org/t/p/w500${response.data.poster_path}`" alt="Movie Poster"
+            class="movie-poster" />
           <p class="movie-tagline"><i>{{ response.data.tagline }}</i></p>
         </div>
 
@@ -24,11 +26,16 @@ console.log(response.data);
           <p class="movie-overview">{{ response.data.overview }}</p>
           <p class="movie-release-date">Release Date: {{ response.data.release_date }}</p>
           <p class="movie-runtime">Runtime: {{ response.data.runtime }} minutes</p>
-          <p class="movie-vote-average">{{ response.data.vote_average }}/10 from {{ response.data.vote_count }} reviews</p>
+          <p class="movie-vote-average">{{ response.data.vote_average }}/10 from {{ response.data.vote_count }} reviews
+          </p>
           <p class="movie-original-language">Original Language: {{ response.data.original_language }}</p>
-          <a href="response.data.homepage" type="blank">
-            <button class="movie-site" >Official Movie Site</button>
+          <a :href="response.data.homepage">
+            <button class="movie-site">Official Movie Site</button>
           </a>
+          <button
+            @click="store.cart.set(route.params.id, { title: response.data.original_title, url: response.data.poster_path })"
+            class="movie-site">Buy
+          </button>
         </div>
       </div>
     </div>
@@ -38,7 +45,8 @@ console.log(response.data);
       <div class="trailers-container">
         <div v-for="trailer in response.data.videos.results" :key="trailer.id" class="trailer-tile">
           <a :href="`https://www.youtube.com/watch?v=${trailer.key}`" target="_blank">
-            <img :src="`https://img.youtube.com/vi/${trailer.key}/hqdefault.jpg`" alt="Trailer Thumbnail" class="trailer-thumbnail" />
+            <img :src="`https://img.youtube.com/vi/${trailer.key}/hqdefault.jpg`" alt="Trailer Thumbnail"
+              class="trailer-thumbnail" />
           </a>
         </div>
       </div>
@@ -65,7 +73,7 @@ console.log(response.data);
   display: flex;
   flex-direction: column;
   flex: 1;
-  background-image: linear-gradient(gray,lightgray);
+  background-image: linear-gradient(gray, lightgray);
   padding: 20px;
   border-radius: 8px;
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
@@ -107,7 +115,10 @@ console.log(response.data);
   margin-bottom: 15px;
 }
 
-.movie-release-date, .movie-runtime, .movie-vote-average, .movie-original-language {
+.movie-release-date,
+.movie-runtime,
+.movie-vote-average,
+.movie-original-language {
   font-size: 1.2em;
   margin-bottom: 8px;
 }
