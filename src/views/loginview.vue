@@ -7,7 +7,7 @@ const password = ref('');
 
 const handleLogin = () => {
   if (password.value === "dataharvesting") {
-    router.push("/movies");
+    router.push("/home");
   } else {
     alert("Invalid Password");
   }
