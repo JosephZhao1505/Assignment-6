@@ -1,8 +1,10 @@
 <script setup>
 import { ref } from 'vue'; 
 import { useRouter } from 'vue-router';
+import { useStore } from '../store';
 
 const router = useRouter();
+const store = useStore();
 const password = ref('');
 const retypepassword = ref('');
 const firstName = ref('');
@@ -16,6 +18,7 @@ const handleSignup = () => {
     return;
   }
 
+  store.logIn(email.value, firstName.value, lastName.value);
   router.push('/home');
 };
 </script>
