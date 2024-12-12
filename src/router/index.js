@@ -6,6 +6,9 @@ import CartView from '../views/CartView.vue';
 import LandingPage from '../views/LandingPage.vue';
 import GenreSearch from '../views/GenreSearch.vue';
 import HomeView from '../views/HomeView.vue';
+import TOSView from '../views/TOSView.vue';
+import PrivacyPolicyView from '../views/PrivacyPolicyView.vue';
+import ContactUsView from '../views/ContactUsView.vue';
 
 const routes = [
     { path: '/', component: LandingPage },
@@ -15,6 +18,9 @@ const routes = [
     { path: '/genresearch', component: GenreSearch },
     { path: '/movies/:id', component: DetailView },
     { path: '/cart', component: CartView },
+    { path: '/tos', component: TOSView },
+    { path: '/privacypolicy', component: PrivacyPolicyView },
+    { path: '/contactus', component: ContactUsView },
 ]
 
 const router = createRouter({

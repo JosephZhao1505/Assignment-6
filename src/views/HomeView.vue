@@ -1,6 +1,7 @@
 <script setup>
 import axios from "axios";
 import { useRouter } from "vue-router";
+import Header from "../../components/Header.vue";
 
 const router = useRouter();
 
@@ -13,6 +14,7 @@ function getMovieDetails(id) {
 </script>
 
 <template>
+  <Header />
   <div class="movie-gallery">
     <h1>Now Playing</h1>
     <div class="movie-list">
