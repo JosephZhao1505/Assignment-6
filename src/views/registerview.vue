@@ -16,10 +16,13 @@ const handleSignup = () => {
   if (password.value !== retypepassword.value) {
     alert('Passwords do not match.');
     return;
+  } else {
+    store.firstName = firstName.value
+    store.lastName = lastName.value
+    store.email = email.value
+    store.password = password.value
+    router.push('/home');
   }
-
-  store.logIn(email.value, firstName.value, lastName.value);
-  router.push('/home');
 };
 </script>
 

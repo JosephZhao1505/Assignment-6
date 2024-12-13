@@ -26,4 +26,73 @@ function getMovieDetails(id) {
   </div>
 </template>
 
-<style></style>
+<style scoped>
+body {
+  font-family: Arial, sans-serif;
+  background-color: #121212;
+  color: #e0e0e0;
+  margin: 0;
+  padding: 0;
+}
+
+.movie-gallery {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+select {
+  background-color: #333;
+  color: #e0e0e0;
+  border: 1px solid #555;
+  padding: 10px;
+  margin-bottom: 20px;
+  border-radius: 5px;
+  font-size: 14px;
+  width: 200px;
+}
+
+select:focus {
+  outline: none;
+  border-color: #888;
+  background-color: #444;
+}
+
+.movie-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 20px;
+  width: 100%;
+}
+
+.movie-card {
+  background-color: #1f1f1f;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.3s ease-in-out;
+}
+
+.movie-card:hover {
+  transform: scale(1.05);
+}
+
+.movie-poster {
+  width: 100%;
+  height: auto;
+  border-bottom: 1px solid #555;
+}
+
+.movie-title {
+  padding: 10px;
+  font-size: 16px;
+  text-align: center;
+  color: #e0e0e0;
+}
+
+.movie-title:hover {
+  color: #888;
+}
+</style>
