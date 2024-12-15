@@ -9,6 +9,7 @@ import HomeView from '../views/HomeView.vue';
 import TOSView from '../views/TOSView.vue';
 import PrivacyPolicyView from '../views/PrivacyPolicyView.vue';
 import ContactUsView from '../views/ContactUsView.vue';
+import SettingsView from '../views/SettingsView.vue';
 
 const routes = [
     { path: '/', component: LandingPage },
@@ -21,6 +22,7 @@ const routes = [
     { path: '/tos', component: TOSView },
     { path: '/privacypolicy', component: PrivacyPolicyView },
     { path: '/contactus', component: ContactUsView },
+    { path: '/settings', component: SettingsView },
 ]
 
 const router = createRouter({

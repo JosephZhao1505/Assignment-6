@@ -2,15 +2,16 @@
 import axios from "axios";
 import { useRouter } from "vue-router";
 import Header from "../../components/Header.vue";
+import { useStore } from "../store";
 
 const router = useRouter();
+const store = useStore();
 
 const response = await axios.get(`https://api.themoviedb.org/3/movie/now_playing?api_key=${import.meta.env.VITE_TMDB_KEY}`);
 
 function getMovieDetails(id) {
-    router.push(`/movies/${id}`)
+  router.push(`/movies/${id}`);
 }
-
 </script>
 
 <template>
@@ -18,9 +19,12 @@ function getMovieDetails(id) {
   <div class="movie-gallery">
     <h1>Now Playing</h1>
     <div class="movie-list">
-      <div v-for="movie in response.data.results" :key="movie.id" class="movie-card" @click="getMovieDetails(movie.id)">
+      <div v-for="movie in response.data.results" :key="movie.id" class="movie-card">
         <img :src="`https://image.tmdb.org/t/p/w500${movie.poster_path}`" alt="Movie Poster" class="movie-poster" />
         <p class="movie-title">{{ movie.title }}</p>
+        <button class="button" @click="getMovieDetails(movie.id)">Details</button>
+        <button @click="store.cart.set(movie.id, { title: movie.title, url: movie.poster_path })"
+          class="button">Buy</button>
       </div>
     </div>
   </div>
@@ -40,23 +44,6 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
-}
-
-select {
-  background-color: #333;
-  color: #e0e0e0;
-  border: 1px solid #555;
-  padding: 10px;
-  margin-bottom: 20px;
-  border-radius: 5px;
-  font-size: 14px;
-  width: 200px;
-}
-
-select:focus {
-  outline: none;
-  border-color: #888;
-  background-color: #444;
 }
 
 .movie-list {

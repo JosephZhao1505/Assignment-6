@@ -5,6 +5,8 @@ import { useStore } from "../store";
 import Header from "../../components/Header.vue";
 
 const route = useRoute();
+const store = useStore();
+
 const response = await axios.get(`https://api.themoviedb.org/3/movie/${route.params.id}?api_key=${import.meta.env.VITE_TMDB_KEY}&append_to_response=videos`);
 console.log(response.data);
 
@@ -29,13 +31,10 @@ console.log(response.data);
           <p class="movie-vote-average">{{ response.data.vote_average }}/10 from {{ response.data.vote_count }} reviews
           </p>
           <p class="movie-original-language">Original Language: {{ response.data.original_language }}</p>
-          <a :href="response.data.homepage">
-            <button class="movie-site">Official Movie Site</button>
+          <a :href="response.data.homepage" target="_blank">
+            <button class="button">Official Movie Site</button>
           </a>
-          <button
-            @click="store.cart.set(route.params.id, { title: response.data.original_title, url: response.data.poster_path })"
-            class="movie-site">Buy
-          </button>
+          <button @click="store.cart.set(route.params.id, { title: response.data.original_title, url: response.data.poster_path })" class="button">Buy</button>
         </div>
       </div>
     </div>
@@ -125,19 +124,6 @@ console.log(response.data);
 
 .movie-original-language {
   color: #757575;
-}
-
-.movie-site {
-  display: inline-block;
-  margin-top: 15px;
-  font-size: 1.2em;
-  padding: 12px 20px;
-  background-color: gray;
-  color: white;
-  border: none;
-  border-radius: 8px;
-  cursor: pointer;
-  transition: background-color 0.3s;
 }
 
 .movie-site:hover {

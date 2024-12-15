@@ -74,8 +74,7 @@ body {
   font-size: 24px;
 }
 
-.button,
-.cancelbutton {
+.button, .cancelbutton {
   background-color: #333;
   color: #e0e0e0;
   border: none;
@@ -86,8 +85,7 @@ body {
   transition: background-color 0.3s;
 }
 
-.button:hover,
-.cancelbutton:hover {
+.button:hover, .cancelbutton:hover {
   background-color: #cc5140;
 }
 
@@ -149,8 +147,7 @@ input::placeholder {
   color: #e0e0e0;
 }
 
-.login-link-container p,
-.cancelbutton {
+.login-link-container p, .cancelbutton {
   font-family: Arial, sans-serif;
   margin: 0;
   font-size: 20px;

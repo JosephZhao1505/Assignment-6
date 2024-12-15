@@ -45,7 +45,7 @@ onMounted(async () => {
 
 .movie-list {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); /* Adjust the minimum size */
   gap: 20px;
   width: 100%;
   max-width: 1200px;
@@ -68,8 +68,9 @@ onMounted(async () => {
 }
 
 .movie-poster {
-  width: 100%;
-  height: auto;
+  width: 100%; /* Ensure the image stretches to the container's width */
+  max-width: 100%; /* Ensure it does not exceed the container's width */
+  height: auto; /* Maintain aspect ratio */
   display: block;
 }
 

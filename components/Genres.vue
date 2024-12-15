@@ -2,9 +2,11 @@
 import axios from "axios";
 import { ref, onMounted } from 'vue';
 import { useRouter } from "vue-router";
+import { useStore } from "../src/store";
 
-const props = defineProps(["genres"]);
 const router = useRouter();
+const store = useStore();
+const props = defineProps(["genres"]);
 const selectedGenre = ref(28);
 const response = ref(null);
 
@@ -22,14 +24,18 @@ onMounted(async () => {
 </script>
 
 <template>
+  <Header />
   <div class="movie-gallery">
+    <h1>Now Playing</h1>
     <select v-model="selectedGenre" @change="getMovieByGenre()">
       <option v-for="genre of genres" :value="genre.id">{{ genre.genreName }}</option>
     </select>
     <div v-if="response" class="movie-list">
-      <div v-for="movie in response.data.results" :key="movie.id" class="movie-card" @click="getMovieDetails(movie.id)">
+      <div v-for="movie in response.data.results" :key="movie.id" class="movie-card">
         <img :src="`https://image.tmdb.org/t/p/w500${movie.poster_path}`" alt="Movie Poster" class="movie-poster" />
         <p class="movie-title">{{ movie.title }}</p>
+        <button class="button" @click="getMovieDetails(movie.id)">Details</button>
+        <button @click="store.cart.set(movie.id, { title: movie.title, url: movie.poster_path })" class="button">Buy</button>
       </div>
     </div>
   </div>
