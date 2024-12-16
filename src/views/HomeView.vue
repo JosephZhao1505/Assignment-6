@@ -1,7 +1,8 @@
 <script setup>
 import axios from "axios";
-import { useRouter } from "vue-router";
 import Header from "../../components/Header.vue";
+import Footer from "../../components/Footer.vue";
+import { useRouter } from "vue-router";
 import { useStore } from "../store";
 
 const router = useRouter();
@@ -28,6 +29,7 @@ function getMovieDetails(id) {
       </div>
     </div>
   </div>
+  <Footer />
 </template>
 
 <style scoped>

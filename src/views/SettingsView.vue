@@ -28,7 +28,7 @@ const updateInfo = () => {
         <p>First Name: {{ store.firstName }}</p>
         <p>Last Name: {{ store.lastName }}</p>
         <p>Email: {{ store.email }}</p>
-        <p>Password: {{ store.password }}</p>
+        <p>Password: *****</p>
     </div>
 </template>
 

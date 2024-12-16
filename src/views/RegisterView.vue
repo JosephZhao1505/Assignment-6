@@ -1,7 +1,8 @@
 <script setup>
-import { ref } from 'vue'; 
+import { ref } from 'vue';
 import { useRouter } from 'vue-router';
 import { useStore } from '../store';
+import Footer from '../../components/Footer.vue';
 
 const router = useRouter();
 const store = useStore();
@@ -30,7 +31,7 @@ const handleSignup = () => {
   <div class="navbar">
     <h1>BrokeFlix</h1>
     <div class="login-link-container">
-      <p>Already have an account? 
+      <p>Already have an account?
         <RouterLink to="/login" class="button register">Login</RouterLink>
       </p>
     </div>
@@ -39,15 +40,14 @@ const handleSignup = () => {
   <div class="form-container">
     <h2>Make An Account</h2>
     <form @submit.prevent="handleSignup">
-      <input v-model="firstName" placeholder="First Name" class="input-field" required/>
-      <input v-model="lastName" placeholder="Last Name" class="input-field"required/>
-      <input v-model="email" placeholder="Email" class="input-field"required/>
-      <input v-model="password" type="password" placeholder="Password" class="input-field"required/>
-      <input v-model="retypepassword" type="password" placeholder="Retype Password" class="input-field"required/>
+      <input v-model="firstName" placeholder="First Name" class="input-field" required />
+      <input v-model="lastName" placeholder="Last Name" class="input-field" required />
+      <input v-model="email" placeholder="Email" class="input-field" required />
+      <input v-model="password" type="password" placeholder="Password" class="input-field" required />
+      <input v-model="retypepassword" type="password" placeholder="Retype Password" class="input-field" required />
       <button type="submit" class="button signin">Sign Up</button>
     </form>
   </div>
-
   <RouterLink to="/" class="cancelbutton">Cancel</RouterLink>
 </template>
 
@@ -74,7 +74,8 @@ body {
   font-size: 24px;
 }
 
-.button, .cancelbutton {
+.button,
+.cancelbutton {
   background-color: #333;
   color: #e0e0e0;
   border: none;
@@ -85,7 +86,8 @@ body {
   transition: background-color 0.3s;
 }
 
-.button:hover, .cancelbutton:hover {
+.button:hover,
+.cancelbutton:hover {
   background-color: #cc5140;
 }
 
@@ -147,7 +149,8 @@ input::placeholder {
   color: #e0e0e0;
 }
 
-.login-link-container p, .cancelbutton {
+.login-link-container p,
+.cancelbutton {
   font-family: Arial, sans-serif;
   margin: 0;
   font-size: 20px;

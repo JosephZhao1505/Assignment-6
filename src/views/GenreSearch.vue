@@ -1,4 +1,5 @@
 <script setup>
+import Footer from '../../components/Footer.vue';
 import Genres from '../../components/Genres.vue';
 import Header from '../../components/Header.vue';
 
@@ -24,6 +25,7 @@ const genresList = [
 <template>
   <Header />
   <Genres :genres="genresList" />
+  <Footer />
 </template>
 
 <style scoped>

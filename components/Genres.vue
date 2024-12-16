@@ -26,7 +26,7 @@ onMounted(async () => {
 <template>
   <Header />
   <div class="movie-gallery">
-    <h1>Now Playing</h1>
+    <h1>Search By Genre</h1>
     <select v-model="selectedGenre" @change="getMovieByGenre()">
       <option v-for="genre of genres" :value="genre.id">{{ genre.genreName }}</option>
     </select>

@@ -95,4 +95,8 @@ function logoutButton() {
 .viewsdropdown:hover .views {
   display: block;
 }
+
+h1 {
+  color: gray;
+}
 </style>
