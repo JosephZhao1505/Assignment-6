@@ -24,7 +24,7 @@ function getMovieDetails(id) {
         <p class="movie-title">{{ movie.title }}</p>
         <button class="button" @click="getMovieDetails(movie.id)">Details</button>
         <button @click="store.cart.set(movie.id, { title: movie.title, url: movie.poster_path })"
-          class="button">Buy</button>
+          class="button">{{ store.cart.has(movie.id) ? 'Added' : 'Buy' }}</button>
       </div>
     </div>
   </div>

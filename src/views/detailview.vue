@@ -34,7 +34,7 @@ console.log(response.data);
           <a :href="response.data.homepage" target="_blank">
             <button class="button">Official Movie Site</button>
           </a>
-          <button @click="store.cart.set(route.params.id, { title: response.data.original_title, url: response.data.poster_path })" class="button">Buy</button>
+          <button @click="store.cart.set(route.params.id, { title: response.data.original_title, url: response.data.poster_path })" class="button">{{ store.cart.has(route.params.id) ? 'Added' : 'Buy' }}</button>
         </div>
       </div>
     </div>
